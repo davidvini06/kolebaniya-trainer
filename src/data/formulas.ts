@@ -52,6 +52,8 @@ export const FORMULAS: FormulaCard[] = [
   { id: 'wave-v', topic: 4, front: 'Связь скорости, длины волны и частоты', formula: r`v = \lambda\nu = \dfrac{\lambda}{T}`, legend: 'λ — длина волны, ν — частота, T — период.' },
   { id: 'wave-eq', topic: 4, front: 'Уравнение плоской бегущей волны', formula: r`\xi(x,t) = A\cos(\omega t - kx + \varphi_0)`, legend: 'k = 2π/λ — волновое число, ξ — смещение частиц среды.' },
   { id: 'wave-dphi', topic: 4, front: 'Разность фаз двух точек на одном луче', formula: r`\Delta\varphi = \dfrac{2\pi}{\lambda}\Delta x = k\Delta x`, legend: 'Δx — расстояние между точками вдоль направления распространения.' },
+  { id: 'wave-sin-read', topic: 4, front: 'Как прочитать уравнение ξ = A·sin(ωt − kx) (Тест №4)', formula: r`v = \dfrac{\omega}{k},\quad \lambda = \dfrac{2\pi}{k},\quad \nu = \dfrac{\omega}{2\pi},\quad T = \dfrac{2\pi}{\omega}`, legend: 'Перед t стоит ω, перед x — k. Пример: ξ = 0,2 sin(3,14t − 62,8x) → v = 0,05 м/с, λ = 0,1 м, ν = 0,5 Гц.' },
+  { id: 'wave-sin-write', topic: 4, front: 'Как записать уравнение волны по T (или ν), v, λ, A', formula: r`\xi = A\sin\!\left(\dfrac{2\pi}{T}t - \dfrac{2\pi}{\lambda}x\right),\quad \lambda = vT = \dfrac{v}{\nu}`, legend: 'Амплитуду переводим в метры. T = 2 с, v = 3 м/с, A = 10 см → ξ = 0,1 sin(πt − (π/3)x).' },
   { id: 'standing', topic: 4, front: 'Стоячая волна, узлы и пучности', formula: r`\xi = 2A\cos kx\cos\omega t,\quad x_{узл} = \left(m + \tfrac12\right)\dfrac{\lambda}{2},\ x_{пучн} = m\dfrac{\lambda}{2}`, legend: 'Расстояние между соседними узлами (пучностями) λ/2.' },
 
   // 5. Электромагнитные волны
@@ -87,4 +89,27 @@ export const FORMULAS: FormulaCard[] = [
   { id: 'natural-polaroid', topic: 8, front: 'Естественный свет после поляроида (с поглощением k)', formula: r`I = \tfrac12I_0(1 - k)`, legend: 'Идеальный поляроид (k = 0) пропускает половину естественного света.' },
   { id: 'brewster', topic: 8, front: 'Закон Брюстера', formula: r`\operatorname{tg}\theta_Б = \dfrac{n_2}{n_1} = n = \sqrt\varepsilon`, legend: 'При θ_Б отражённый луч полностью поляризован, отражённый и преломлённый лучи перпендикулярны.' },
   { id: 'bouguer', topic: 8, front: 'Закон Бугера (поглощение света)', formula: r`I = I_0e^{-\alpha x}`, legend: 'α — линейный коэффициент поглощения, x — толщина слоя.' },
+  // 1. (Тест №4) уравнение по начальному условию
+  { id: 'osc-initial-kind', topic: 1, front: 'Вид уравнения по начальному условию (Тест №4)', formula: r`v(0) = v_{max} \Rightarrow x = A\sin\omega t;\qquad x(0) = A \Rightarrow x = A\cos\omega t`, legend: 'Скорость максимальна в положении равновесия (x = 0) — синус; смещение максимально в крайней точке — косинус. Если дана ν, то ω = 2πν.' },
+  { id: 'osc-from-graphs', topic: 1, front: 'Период по графикам x(t) и a(t)', formula: r`a_{max} = \omega^2x_{max} \Rightarrow \omega = \sqrt{\dfrac{a_{max}}{x_{max}}},\quad T = \dfrac{2\pi}{\omega}`, legend: 'x_max = 0,1 м, a_max = 10 м/с² → ω = 10 рад/с, T ≈ 0,63 с, ν ≈ 1,6 Гц.' },
+
+  // 9. Магнитное поле
+  { id: 'mag-ampere', topic: 9, front: 'Сила Ампера', formula: r`F_A = IBl\sin\alpha`, legend: 'α — угол между током и B. Направление — правило левой руки: B входит в ладонь, 4 пальца по току, большой палец — сила.' },
+  { id: 'mag-lorentz', topic: 9, front: 'Сила Лоренца', formula: r`F_Л = qvB\sin\alpha`, legend: 'Правило левой руки: 4 пальца по скорости положительного заряда. Для отрицательного заряда сила направлена наоборот.' },
+  { id: 'mag-wire', topic: 9, front: 'Поле прямого тока', formula: r`B = \dfrac{\mu_0 I}{2\pi r},\quad \mu_0 = 4\pi\cdot10^{-7}\ \text{Гн/м}`, legend: 'Линии — окружности вокруг провода, направление по правилу буравчика.' },
+  { id: 'mag-superposition', topic: 9, front: 'Два провода: где B = 0', formula: r`\dfrac{I_1}{r_1} = \dfrac{I_2}{r_2}`, legend: 'Сонаправленные токи — между проводами, ближе к меньшему току. Противоположные — снаружи, со стороны меньшего тока.' },
+  { id: 'mag-circle', topic: 9, front: 'Частица в магнитном поле: радиус и период', formula: r`R = \dfrac{mv}{qB},\quad T = \dfrac{2\pi m}{qB}`, legend: 'v ⊥ B. Период от скорости не зависит.' },
+  { id: 'mag-accel', topic: 9, front: 'Разгон разностью потенциалов', formula: r`qU = \dfrac{mv^2}{2} \Rightarrow v = \sqrt{\dfrac{2qU}{m}},\quad \dfrac qm = \dfrac{v^2}{2U}`, legend: 'e = 1,6·10⁻¹⁹ Кл, mₑ = 9,1·10⁻³¹ кг, m_p ≈ 1836 mₑ.' },
+  { id: 'mag-momentum', topic: 9, front: 'Момент импульса на окружности → индукция', formula: r`L = mvR \Rightarrow B = \dfrac{2mU}{L}`, legend: 'Из qU = mv²/2 и R = mv/(qB); заряд сокращается.' },
+  { id: 'mag-ratio', topic: 9, front: 'Отношение радиусов при одинаковом U', formula: r`R = \dfrac1B\sqrt{\dfrac{2mU}{q}} \Rightarrow \dfrac{R_p}{R_e} = \sqrt{\dfrac{m_p}{m_e}} = \sqrt{1836} \approx 43`, legend: 'Радиус пропорционален √(m/q).' },
+  { id: 'mag-crossed', topic: 9, front: 'Скрещенные поля E ⊥ B', formula: r`qE = qvB \Rightarrow v = \dfrac EB,\qquad \dfrac qm = \dfrac{E^2}{2UB^2}`, legend: 'Частица летит прямо, если электрическая сила уравновешена силой Лоренца.' },
+  { id: 'mag-rod', topic: 9, front: 'Проводник на нитях: натяжение нулевое', formula: r`IBl = mg`, legend: 'Сила Ампера вверх. B от нас → ток L→M (слева направо); B на нас → M→L.' },
+
+  // 10. ЭМИ
+  { id: 'emi-flux', topic: 10, front: 'Магнитный поток', formula: r`\Phi = BS\cos\alpha`, legend: 'α — угол между B и нормалью к контуру. [Φ] = Вб = Тл·м².' },
+  { id: 'emi-faraday', topic: 10, front: 'Закон Фарадея (ЭДС индукции)', formula: r`\mathcal E_i = -\dfrac{d\Phi}{dt},\quad \langle\mathcal E_i\rangle = \dfrac{|\Delta\Phi|}{\Delta t}`, legend: 'По графику Φ(t): ЭДС — наклон участка. Минус — правило Ленца.' },
+  { id: 'emi-current', topic: 10, front: 'Индукционный ток', formula: r`I_i = \dfrac{|\mathcal E_i|}{R} = \dfrac{|\Delta\Phi|}{R\,\Delta t}`, legend: 'R — сопротивление контура. На «полочке» графика Φ(t) ток равен нулю.' },
+  { id: 'emi-self', topic: 10, front: 'ЭДС самоиндукции', formula: r`\mathcal E_s = -L\dfrac{dI}{dt},\quad \langle\mathcal E_s\rangle = L\dfrac{|\Delta I|}{\Delta t}`, legend: 'Удобно: мГн · мА / с = мкВ. Φ = LI, [L] = Гн.' },
+  { id: 'emi-motion', topic: 10, front: 'ЭДС в движущемся проводнике', formula: r`\mathcal E_i = vBl\sin\alpha`, legend: 'Причина — сила Лоренца на заряды в проводнике.' },
+  { id: 'emi-energy', topic: 10, front: 'Энергия магнитного поля катушки', formula: r`W = \dfrac{LI^2}{2}`, legend: 'L — индуктивность, I — ток.' },
 ];

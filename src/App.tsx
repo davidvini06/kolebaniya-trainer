@@ -52,7 +52,7 @@ export function App() {
           <span className="brand-mark">∿</span>
           <div>
             <div className="brand-title">Колебания и волны</div>
-            <div className="brand-sub">тренажёр к КР · задачи 168–241</div>
+            <div className="brand-sub">тренажёр к КР · задачи 168–241 · Тесты №3 и №4</div>
           </div>
         </div>
         <nav className="tabs" aria-label="Режимы">

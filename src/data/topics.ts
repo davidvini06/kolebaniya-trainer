@@ -1,4 +1,4 @@
-export type TopicId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+export type TopicId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
 
 export interface Topic {
   id: TopicId;
@@ -15,6 +15,8 @@ export const TOPICS: Topic[] = [
   { id: 6, title: 'Интерференция', short: 'Интерференция' },
   { id: 7, title: 'Дифракция', short: 'Дифракция' },
   { id: 8, title: 'Поляризация', short: 'Поляризация' },
+  { id: 9, title: 'Магнитное поле: силы Ампера и Лоренца, поле прямого тока, движение частиц', short: 'Магн. поле' },
+  { id: 10, title: 'Электромагнитная индукция и самоиндукция', short: 'ЭМИ' },
 ];
 
 export const TOPIC_IDS: TopicId[] = TOPICS.map((t) => t.id);

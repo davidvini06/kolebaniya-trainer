@@ -4,6 +4,9 @@ export const C = 3e8; // м/с
 export const EPS0 = 8.85e-12; // Ф/м
 export const MU0 = 4 * Math.PI * 1e-7; // Гн/м
 export const Z0 = 377; // Ом, волновое сопротивление вакуума
+export const E_CHARGE = 1.6e-19; // Кл, элементарный заряд
+export const M_E = 9.1e-31; // кг, масса электрона
+export const M_P = 1.67e-27; // кг, масса протона (≈ 1836 mₑ)
 
 export const DEG = Math.PI / 180;
 export const toDeg = (rad: number) => rad / DEG;

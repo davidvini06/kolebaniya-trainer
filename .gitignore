@@ -9,3 +9,4 @@ tsconfig.tsbuildinfo
 *.pptx
 *.pdf
 materials/
+photo_*.jpeg

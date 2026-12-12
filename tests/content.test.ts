@@ -76,7 +76,7 @@ describe('названия шаблонов генератора для <option>
 });
 
 describe('учебник', () => {
-  it('8 глав — по одной на каждую тему, у каждой есть 3D-модель, вывод и шпаргалка; весь KaTeX компилируется', async () => {
+  it('главы — по одной на каждую тему, у каждой есть 3D-модель, вывод и шпаргалка; весь KaTeX компилируется', async () => {
     const { CHAPTERS } = await import('../src/learn/chapters');
     const { TOPIC_IDS } = await import('../src/data/topics');
     expect(CHAPTERS.map((c) => c.topic).sort()).toEqual([...TOPIC_IDS].sort());

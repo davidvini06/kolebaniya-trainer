@@ -5,6 +5,10 @@ import { CHAPTERS, type Block, type Chapter, type SimId } from '../learn/chapter
 import { DampedSim } from '../learn/sims/DampedSim';
 import { EMWaveSim } from '../learn/sims/EMWaveSim';
 import { GratingSim } from '../learn/sims/GratingSim';
+import { InductionSim } from '../learn/sims/InductionSim';
+import { LorentzSim } from '../learn/sims/LorentzSim';
+import { RodSim } from '../learn/sims/RodSim';
+import { WiresSim } from '../learn/sims/WiresSim';
 import { InterferenceSim } from '../learn/sims/InterferenceSim';
 import { PendulumSim } from '../learn/sims/PendulumSim';
 import { PolarizationSim } from '../learn/sims/PolarizationSim';
@@ -21,6 +25,10 @@ const SIMS: Record<SimId, () => ReactElement> = {
   interference: InterferenceSim,
   grating: GratingSim,
   polarization: PolarizationSim,
+  lorentz: LorentzSim,
+  wires: WiresSim,
+  rod: RodSim,
+  induction: InductionSim,
 };
 
 const LAST_KEY = 'kolebaniya-trainer:learn-chapter';

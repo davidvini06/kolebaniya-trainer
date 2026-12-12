@@ -21,6 +21,10 @@ export function isClose(actual: number, expected: number, tol = RELATIVE_TOLERAN
  */
 export function checkAnswer(input: string, spec: AnswerSpec): CheckResult {
   if (!input.trim()) return { status: 'empty' };
+  if (spec.kind === 'choice') {
+    const idx = Number(input);
+    return idx === spec.value ? { status: 'correct', value: idx } : { status: 'wrong', value: idx };
+  }
   const parsed = parseAnswer(input, spec.unit);
   if (!parsed) return { status: 'invalid' };
 

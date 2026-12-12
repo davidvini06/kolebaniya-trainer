@@ -19,6 +19,11 @@ const REQUIRED_IDS = [
   'diff-wavelength-ratio', 'diff-spectra-overlap',
   'pol-brewster-from-eps', 'pol-eps-from-angle', 'pol-tan-from-tir', 'pol-sun-height', 'pol-absorbing-polaroid',
   'pol-two-polaroids', 'pol-three-polaroids', 'pol-four-polaroids', 'pol-angle-from-fractions',
+  // Тест №3
+  'emi-self-graph', 'emi-flux-graph', 'amp-hanging-rod', 'lor-crossed-fields', 'lor-momentum-B', 'lor-radius-ratio',
+  'lor-period-from-U', 'lor-electron-near-wire', 'wires-zero-point', 'lor-direction-near-wire',
+  // Тест №4
+  'kr-osc-equation', 'kr-osc-graphs', 'kr-osc-ek-max', 'kr-wave-read', 'kr-wave-write',
 ];
 
 describe('генератор задач', () => {
@@ -44,6 +49,12 @@ describe('генератор задач', () => {
         for (const step of p.steps) expect(step).not.toMatch(/NaN|undefined|Infinity/);
         for (const a of p.answers) {
           expect(Number.isFinite(a.value), `${template.id}: ответ ${a.value}`).toBe(true);
+          if (a.kind === 'choice') {
+            expect(Number.isInteger(a.value), `${template.id}: индекс варианта`).toBe(true);
+            expect(a.value).toBeGreaterThanOrEqual(0);
+            expect(a.value).toBeLessThan(a.options?.length ?? 0);
+            continue;
+          }
           if (!a.signed) expect(a.value, `${template.id}: ответ должен быть > 0`).toBeGreaterThan(0);
           else expect(Math.abs(a.value)).toBeGreaterThan(0);
           if (a.kind === 'angle') {

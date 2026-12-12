@@ -5,6 +5,7 @@ import type { AnswerSpec } from '../lib/types';
 
 /** Ответ в читаемом виде: «7,9 м/с²», «0,262 рад (≈ 15°)». */
 export function formatAnswer(spec: AnswerSpec): string {
+  if (spec.kind === 'choice') return spec.options?.[spec.value] ?? '—';
   const unit = spec.unit ? ` ${spec.unit}` : '';
   const base = `${txt(spec.value)}${unit}`;
   return spec.unit === 'рад' ? `${base} (≈ ${txt(toDeg(spec.value))}°)` : base;
@@ -30,6 +31,32 @@ export function AnswerFields({ answers, values, onChange, results, disabled, onS
         const res = results?.[i];
         const cls = res?.status === 'correct' ? 'ok' : res?.status === 'wrong' || res?.status === 'invalid' ? 'bad' : '';
         const id = `${idPrefix}-${i}`;
+        if (spec.kind === 'choice') {
+          return (
+            <div className="answer-row" key={i}>
+              <span className="answer-label" id={id}>{spec.label ?? 'Выберите'}</span>
+              <div className={`seg choice ${cls}`} role="radiogroup" aria-labelledby={id}>
+                {(spec.options ?? []).map((opt, j) => (
+                  <button
+                    key={j}
+                    type="button"
+                    role="radio"
+                    aria-checked={values[i] === String(j)}
+                    disabled={disabled}
+                    className={values[i] === String(j) ? 'seg-btn active' : 'seg-btn'}
+                    onClick={() => {
+                      const next = [...values];
+                      next[i] = String(j);
+                      onChange(next);
+                    }}
+                  >
+                    {opt}
+                  </button>
+                ))}
+              </div>
+            </div>
+          );
+        }
         return (
           <div className="answer-row" key={i}>
             {(spec.label || answers.length > 1) && (

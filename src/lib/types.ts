@@ -1,3 +1,4 @@
+import type { Figure } from './figures';
 import type { TopicId } from '../data/topics';
 
 /**
@@ -8,7 +9,9 @@ export interface AnswerSpec {
   value: number;
   unit: string;
   label?: string;
-  kind?: 'number' | 'angle';
+  kind?: 'number' | 'angle' | 'choice';
+  /** Для kind = 'choice': варианты; value — индекс правильного. */
+  options?: string[];
   /** Ответ может быть отрицательным (координата, скорость…). */
   signed?: boolean;
 }
@@ -16,6 +19,8 @@ export interface AnswerSpec {
 /** Задача с готовым решением — общая форма для задач пособия и генератора. */
 export interface SolvedProblem {
   text: string;
+  /** Рисунок к условию (график, схема) — как в контрольной. */
+  figure?: Figure;
   answers: AnswerSpec[];
   hint: string;
   steps: string[];

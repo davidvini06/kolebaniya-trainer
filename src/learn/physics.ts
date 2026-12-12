@@ -157,3 +157,88 @@ export function wavelengthToRgb(nm: number): [number, number, number] {
   else if (nm > 700) f = 0.3 + (0.7 * (780 - nm)) / 80;
   return [r * f, g * f, b * f];
 }
+
+// ---------- магнитное поле (Тест №3) ----------
+
+/** Скорость после разгона разностью потенциалов: qU = mv²/2. */
+export const speedAfterAcceleration = (qm: number, U: number) => Math.sqrt(2 * qm * U);
+
+/** Радиус окружности в поперечном поле: R = mv/(qB). */
+export const larmorRadius = (m: number, q: number, v: number, B: number) => (m * v) / (q * B);
+
+/** Период обращения T = 2πm/(qB) = 2π/(B·q/m) — от скорости не зависит. */
+export const larmorPeriod = (qm: number, B: number) => (2 * Math.PI) / (B * qm);
+
+/** Удельный заряд по разгону: q/m = v²/(2U). */
+export const specificChargeFromSpeed = (v: number, U: number) => (v * v) / (2 * U);
+
+/** Удельный заряд по радиусу дуги после разгона: q/m = 2U/(B²R²). */
+export const specificChargeFromRadius = (U: number, B: number, R: number) => (2 * U) / (B * B * R * R);
+
+/** Индукция по моменту импульса L = mvR частицы, ускоренной напряжением U: B = 2mU/L. */
+export const bFromMomentum = (m: number, U: number, L: number) => (2 * m * U) / L;
+
+/** Отношение радиусов двух частиц, ускоренных одним U в одном B: R₁/R₂ = √(m₁q₂/(m₂q₁)). */
+export const radiusRatio = (m1: number, q1: number, m2: number, q2: number) => Math.sqrt((m1 * q2) / (m2 * q1));
+
+/** Скрещенные поля: прямолинейное движение при v = E/B. */
+export const crossedSpeed = (E: number, B: number) => E / B;
+
+/** Удельный заряд по скрещенным полям и разгону: q/m = E²/(2UB²). */
+export const specificChargeCrossed = (E: number, U: number, B: number) => (E * E) / (2 * U * B * B);
+
+/** Поле прямого тока: B = μ₀I/(2πr). */
+export const wireField = (I: number, r: number) => (MU0 * I) / (2 * Math.PI * r);
+
+/**
+ * Проекция суммарного поля двух проводов на ось, перпендикулярную прямой x (провода в x = 0 и x = d).
+ * Ток 1 «от нас»; ток 2 «от нас», если opposite = false. Знак: + вверх в плоскости рисунка.
+ */
+export function twoWiresField(x: number, I1: number, I2: number, d: number, opposite: boolean): number {
+  // ток «от нас»: справа от провода поле вниз, слева — вверх (буравчик)
+  const one = (I: number, x0: number) => (x === x0 ? NaN : -Math.sign(x - x0) * wireField(I, Math.abs(x - x0)));
+  return one(I1, 0) + (opposite ? -1 : 1) * one(I2, d);
+}
+
+/** Координата точки B = 0 на прямой (провод 1 в 0, провод 2 в d); null, если такой точки нет. */
+export function zeroFieldPoint(I1: number, I2: number, d: number, opposite: boolean): number | null {
+  if (!opposite) return (I1 * d) / (I1 + I2); // между: I1/x = I2/(d − x)
+  if (I1 === I2) return null; // противоположные равные токи: нуля нет (кроме бесконечности)
+  // снаружи: I1/|x| = I2/|x − d|
+  return I1 > I2 ? (I1 * d) / (I1 - I2) : -(I1 * d) / (I2 - I1);
+}
+
+/** Участок a | b | c | d (b, c — половины промежутка) для точки x. */
+export function sectionOf(x: number, d: number): 'a' | 'b' | 'c' | 'd' {
+  if (x < 0) return 'a';
+  if (x > d) return 'd';
+  return x < d / 2 ? 'b' : 'c';
+}
+
+/** Ток в проводнике на нитях при нулевом натяжении: IBl = mg. */
+export const hangingRodCurrent = (m: number, B: number, l: number, g = G) => (m * g) / (B * l);
+
+/** Направление тока LM (L слева, M справа) для силы Ампера вверх: B от нас → L→M. */
+export const hangingRodDirection = (field: 'in' | 'out') => (field === 'in' ? 'L→M' : 'M→L');
+
+/** Сила Лоренца на заряд, летящий параллельно проводу: к проводу или от провода. */
+export const lorentzNearWire = (positive: boolean, alongCurrent: boolean) => (positive === alongCurrent ? 'к проводу' : 'от провода');
+
+/** Средняя ЭДС: |ΔΦ|/Δt или L·|ΔI|/Δt. */
+export const meanEmf = (dPhi: number, dt: number) => Math.abs(dPhi) / dt;
+
+// ---------- колебания и волны (Тест №4) ----------
+
+/** ω по амплитудам x и a: a_max = ω²x_max. */
+export const omegaFromAmplitudes = (xMax: number, aMax: number) => Math.sqrt(aMax / xMax);
+
+/** E_k max = m(Aω)²/2. */
+export const maxKinetic = (m: number, A: number, w: number) => (m * (A * w) ** 2) / 2;
+
+/** По уравнению ξ = A sin(ωt − kx): v, λ, ν, T. */
+export function waveFromEquation(w: number, k: number) {
+  return { v: w / k, lambda: (2 * Math.PI) / k, nu: w / (2 * Math.PI), T: (2 * Math.PI) / w };
+}
+
+/** Коэффициенты уравнения волны по периоду и длине волны. */
+export const waveCoefficients = (T: number, lambda: number) => ({ w: (2 * Math.PI) / T, k: (2 * Math.PI) / lambda });
